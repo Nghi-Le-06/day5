@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<title>Ngày 5 – Hy vọng vẫn ở đây</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #fffde7, #fff3b0, #ffe066);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#5f4b00;
+}
+
+.container{
+  position:relative;
+  z-index:5;
+  max-width:840px;
+  padding:58px;
+  background:rgba(255,255,255,0.8);
+  border-radius:34px;
+  box-shadow:0 45px 90px rgba(0,0,0,0.22);
+  line-height:2;
+  animation:fadeIn 3s ease;
+}
+
+.day-badge{
+  text-align:center;
+  font-size:14px;
+  letter-spacing:3px;
+  color:#c99700;
+  animation:pulse 4s infinite;
+}
+
+h1{
+  text-align:center;
+  margin:14px 0 36px;
+  font-size:30px;
+  font-weight:600;
+}
+
+p{
+  margin-bottom:10px;
+  font-size:16.9px;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(45px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pulse{
+  0%,100%{opacity:1;}
+  50%{opacity:0.6;}
+}
+
+/* ===== GLOW HEARTS ===== */
+.heart{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#ffd60a;
+  transform:rotate(45deg);
+  opacity:0.75;
+  animation:drift 18s linear infinite, glow 3.5s ease-in-out infinite;
+  filter:drop-shadow(0 0 10px rgba(255,214,10,0.9));
+}
+
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:inherit;
+  border-radius:50%;
+}
+
+.heart::before{ top:-9px; left:0; }
+.heart::after{ left:-9px; top:0; }
+
+@keyframes drift{
+  0%{
+    transform:translateX(-10vw) rotate(45deg);
+    opacity:0;
+  }
+  10%{ opacity:0.8; }
+  100%{
+    transform:translateX(110vw) rotate(45deg);
+    opacity:0;
+  }
+}
+
+@keyframes glow{
+  0%,100%{ transform:scale(1) rotate(45deg); }
+  50%{ transform:scale(1.25) rotate(45deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="day-badge">NGÀY 5</div>
+  <h1>Hy vọng vẫn ở đây</h1>
+
+  <p>Hôm nay là ngày thứ năm.</p>
+  <p>Sen đã đi qua đủ nhiều im lặng để hiểu,</p>
+  <p>yêu không phải lúc nào cũng dễ chịu.</p>
+
+  <p>Có lúc sen nhớ.</p>
+  <p>Có lúc sen mong rất nhiều.</p>
+  <p>Nhưng sen vẫn luôn có niềm tin vào tình yêu của sen dành cho moa.</p>
+
+  <p>Sen học cách không hỏi quá nhiều,</p>
+  <p>không chờ câu trả lời ngay lập tức.</p>
+
+  <p>Không phải vì sen không quan trọng,</p>
+  <p>mà vì sen tin tình cảm thật không cần ép.</p>
+
+  <p>Hy vọng trong sen không ồn ào.</p>
+  <p>Nó chỉ sáng lên rất khẽ,</p>
+  <p>đủ để sen biết mình vẫn đang đi về phía moa.</p>
+
+  <p>Nếu một ngày moa nhìn lại,</p>
+  <p>sen mong moa thấy:</p>
+  <p>có một người đã yêu moa bằng tất cả sự dịu dàng.</p>
+</div>
+
+<script>
+const colors = ['#ffd60a','#ffe066','#ffea00','#fcbf49'];
+
+for(let i=0;i<26;i++){
+  const heart=document.createElement('div');
+  heart.className='heart';
+  heart.style.top=(20+Math.random()*60)+'vh';
+  heart.style.animationDuration=(14+Math.random()*10)+'s';
+  heart.style.background=colors[Math.floor(Math.random()*colors.length)];
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
